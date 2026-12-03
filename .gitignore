@@ -1,0 +1,17 @@
+# MATLAB autosave and backup
+*.asv
+*.autosave
+*.m~
+slprj/
+
+# Editor and OS
+*~
+.DS_Store
+
+# KiCad local and backup files
+*.lck
+*.kicad_prl
+.history/
+*-backups/
+fp-info-cache
+_autosave-*
