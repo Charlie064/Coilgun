@@ -10,6 +10,8 @@ aluminium rail.
 **Status: in development.** Modelling and circuit design are under way; hardware assembly, firmware and tests follow
 in spring 2027, with a public demo on 24 Feb 2027.
 
+![Schematic overview: power input, ESP32 and the ten coil modules](docs/schematic-overview.png)
+
 ## The task
 
 - All launch energy comes from one supercapacitor: Abracon ADCM-S06R0SA106RB, 6.0 V, 10 F, 90 mΩ ESR (about 180 J).
@@ -59,7 +61,7 @@ inductance L, and each bank's voltage sag during the pulse.
 
 ## Electronics (KiCad 10)
 
-A hierarchical schematic with an A3 overview sheet and one sheet per block:
+A hierarchical schematic with an A3 overview sheet and one sheet per block ([full schematic, PDF](docs/schematic.pdf)):
 
 | Sheet | Contents |
 |---|---|
@@ -88,6 +90,7 @@ matlab/      parameters.m        shared values (magnet, coil, wire, supercapacit
              coilgun.mlx         multi-stage launch simulation (ode45)
              coilgun_ett_steg.mlx single stage: force map and motion
 hardware/    coilgun-circuit/    KiCad schematic
+docs/        schematic.pdf       exported schematic, all sheets
 firmware/    coilgun/            ESP32 firmware (bring-up stage)
 ```
 
