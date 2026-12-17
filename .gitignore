@@ -18,3 +18,6 @@ _autosave-*
 
 # The system project is a schematic overview only; KiCad creates an empty board when its PCB editor is opened
 hardware/system/*.kicad_pcb
+
+# Team work packages are kept private, not in this public repo
+tasks/
