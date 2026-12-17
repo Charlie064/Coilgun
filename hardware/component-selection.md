@@ -135,7 +135,7 @@ Preliminary: Microchip TC4427ACPA (PDIP-8, non-inverting), one per module, chann
 
 #### Worst-case gate voltage
 
-The gate must stay at or above 10 V for every shot, because the MOSFET's R_DS(on) (max 2.0 mOhm) is only guaranteed at V_GS = 10 V. At that value the MOSFET is about 0.1 % of the 2.3 Ohm coil pair, so the coil and the bank alone set the current, as the simulation assumes. Below 10 V the datasheet only has typical curves, and near the 4 V Miller plateau the MOSFET is only partly on.
+The gate should stay at or above 10 V for every shot, where the MOSFET's R_DS(on) is max 8.6 mOhm. At that value the MOSFET is about 0.4 % of the 2.3 Ohm coil pair, so the coil and the bank alone set the current, as the simulation assumes. The datasheet also guarantees max 15.4 mOhm at V_GS = 6 V, so a sagging gate is not critical; near the 4.9 V Miller plateau the MOSFET is only partly on.
 
 The lowest point is the last module of a volley, when the reservoir has discharged for about 250 ms:
 
@@ -147,33 +147,52 @@ The lowest point is the last module of a volley, when the reservoir has discharg
 18 V       reservoir at the last shot; the 78L12 regulates for V_IN >= 14 V
 11.4 V     12 V rail, lowest guaranteed output (11.4-12.6 V)
  -0.025 V  TC4427 output (V_OH >= VDD - 0.025 V)
- -0.06 V   divider: 10 Ohm R_O + 47 Ohm R101 against 10 kOhm R102 (-0.6 %)
-11.3 V     gate during the pulse
- -0.4 V    dip at turn-on (225 nC from a 1 uF X7R derated to 0.6 uF), about 1 us
-10.9 V     lowest momentary gate voltage
+ -0.26 V   divider: 10 Ohm R_O + 220 Ohm R101 + 1 Ohm R_G against 10 kOhm R102 (-2.3 %)
+11.1 V     gate during the pulse
+ -0.1 V    dip at turn-on (55 nC from a 1 uF X7R derated to 0.6 uF), about 1 us
+11.0 V     lowest momentary gate voltage
 ```
 
 Step-by-step verification with sources: tasks/gate-drive-voltage-check.md.
 
 ## 5. Coil module
 
-### MOSFET
+### MOSFET (Q101): Infineon IPP086N10N3 G (TO-220, Mouser 726-IPP086N10N3G) - chosen
 
-Preliminary: Infineon IRFB7437PBF (40 V, R_DS(on) max 2.0 mOhm at V_GS 10 V, TO-220, Mouser). Replaces IRLB3034PbF, which is obsolete. Not logic level, so it requires the gate driver. Datasheet review pending.
+100 V, so the coil can be clamped at about 30 V for fast turn-off (see the coil clamp below). Replaces IRFB7437PBF (40 V), which only allowed a clamp of about 7 V. Not logic level, so it requires the gate driver. Same TO-220 pinout (G-D-S), so the footprint is unchanged. Buy 12 (10 + 2 spare).
 
-Earlier review of IRLB3034PbF, conduction from fig. 1 (typical 3.0 V gate curve):
-- R = 0.2 V / 40 A = 5 mOhm, compared with 3.3 mOhm at 30 A.
-- Power in the transistor: 0.2 V x 40 A = 8 W.
-- Total power drawn is about 24 V x 40 A = 960 W, so the transistor's share is about 0.8 %.
+Datasheet comparison (Infineon IRFB7437PbF 2015, IPP086N10N3 G Rev. 2.6, TO-220 values):
 
-### Gate resistor (R101): 47 Ohm - chosen
+| Parameter | IRFB7437 | IPP086N10N3 G | Effect here |
+|---|---|---|---|
+| V_DSS | 40 V | 100 V | Worst case V_DS with the TVS clamp is about 66 V |
+| Fastest coil turn-off | about 0.89 ms (6.3 V zener) | about 0.35 ms (P6KE27A) | The reason for the change |
+| R_DS(on) max, V_GS 10 V | 2.0 mOhm | 8.6 mOhm | At 10.4 A: 21 vs 89 mV, 0.2 vs 0.9 W; negligible against 2.3 Ohm |
+| R_DS(on), V_GS 6 V | 1.8 mOhm typ, no max | 15.4 mOhm max | Guaranteed even if the gate sags |
+| V_GS(th) | 2.2-3.9 V | 2.0-3.5 V | Both fully on at 11.3 V |
+| Q_g max | 225 nC | 55 nC | About 4x less from the driver's decoupling capacitor |
+| Q_gd (Miller) | 51 nC | 8 nC | Faster V_DS edge at turn-off |
+| C_rss | 745 pF | 21 pF | Much less dV/dt coupling back into the gate |
+| Internal R_G | 2.2 Ohm | 1 Ohm | |
+| E_AS single pulse | 350 mJ | 110 mJ | Both above the coil's 75 mJ; with the TVS the MOSFET should not avalanche at all |
+| I_D continuous (T_C 25 C) | 195 A | 80 A | 10.4 A needed |
+| P_tot / R_thJC | 230 W / 0.65 K/W | 125 W / 1.2 K/W | About 1 W during a 50 ms pulse; no heatsink |
+| Body diode V_SD max / t_rr | 1.3 V / 30 ns | 1.2 V / 71 ns | Not used, D102 takes the freewheel current |
+| Mouser price (1 / 10) | 27.34 / 13.50 SEK | 30.49 / 15.08 SEK | |
 
-Limits the current pulse that charges and discharges the MOSFET gate, which behaves like a capacitor (Q_g max 225 nC).
-- Peak gate current: 12 V / (about 10 Ohm driver output + 47 Ohm + 2.2 Ohm internal gate resistance) = about 0.2 A, well below the TC4427's 1.5 A.
-- Without R101 the peak would be about 1 A. That would also be within limits, but gives steeper edges with more ringing and noise.
-- Switching speed is not important here: an edge of about 1 us is negligible against a coil pulse of 10-50 ms.
-- Power is negligible: about 2.7 uJ per switching event (225 nC x 12 V), independent of the resistor value. A standard 0.25 W resistor is enough.
-- The gate charge comes from the local 1 uF decoupling capacitor at the driver (dip about 0.2 V for about 1 us), not from the 12 V regulator. A whole volley takes about 2.3 uC from the 1000 uF reservoir, about 2 mV.
+The smaller gate charge makes the switching edges faster, which gives a larger spike from the wiring inductance in the loop Q101 -> D102 -> D103 -> bank. R101 is therefore 220 Ohm (see below).
+
+### Gate resistor (R101): 220 Ohm - chosen
+
+Sets how fast the gate charges and discharges (Q_g max 55 nC, C_iss 2990 pF), and with that how fast the coil current moves from Q101 to the clamp at turn-off (di/dt). di/dt times the wiring inductance of that loop is the voltage spike on top of the clamp voltage, so R101 is chosen for di/dt, not for gate current.
+- Turn-off: the gate falls from the plateau (about 0.8 V above V_th at 10.4 A, estimated from the transfer curve) to V_th with tau = (10 Ohm R_O + R101 + 1 Ohm R_G) x C_iss. With 220 Ohm, tau about 0.69 us and the current moves in about 120-190 ns: di/dt about 55-90 A/us. With 47 Ohm it was about 30-50 ns and 215-355 A/us.
+- Spike L_s x di/dt with L_s about 100 nH (perfboard, about 1 nH/mm of loop plus capacitor ESL): about 5-9 V with 220 Ohm, 21-35 V with 47 Ohm. See the V_DS chain under D102/D103.
+- The same di/dt in the source lead and ground wire (about 10 nH) lifts the module ground against the controller's for the same time: about 0.9 V with 220 Ohm, about 3 V with 47 Ohm, which is above the TC4427's V_IH of 2.4 V and could switch Q101 briefly back on.
+- Cost: the switching edge is about 0.5-0.9 us instead of 0.15 us, and the switching loss is about 1/2 x 63 V x 10.4 A x 0.6 us = 0.2 mJ per shot. Both are negligible against a 10-50 ms pulse; the coil's own decay (0.35 ms) is set by the clamp and does not change.
+- Peak gate current 12 V / 231 Ohm = about 52 mA, well below the TC4427's 1.5 A. The divider against R102 costs 2.3 % of the gate voltage (see the gate voltage chain).
+- Power is negligible: about 0.7 uJ per switching event (55 nC x 12 V). A standard 0.25 W resistor is enough.
+- The gate charge comes from the local 1 uF decoupling capacitor at the driver (dip about 0.1 V), not from the 12 V regulator. A whole volley takes about 0.55 uC from the 1000 uF reservoir, under 1 mV.
+- Wiring: take U102's GND and J103's GND to Q101's source pin with their own wire, not through the pulse-current path.
 
 ### Gate pulldown (R102)
 
@@ -195,7 +214,48 @@ Bank time constant, with R = coil pair + ESR + MOSFET + wiring:
 
 With 300 turns, 4 / 3 / 2 capacitors in modules 1-3 give tau of about 62 / 46 / 31 ms, at or above the estimated pulse lengths; later modules with shorter pulses are matched by one capacitor. Charge left in the bank after a pulse is not lost; it stays for the next shot.
 
-### Freewheel diode (D102)
+### Coil clamp: D102 Vishay SB260-E3/54 + D103 Littelfuse P6KE27A (both DO-15, Mouser) - chosen
+
+When Q101 turns off, the coil current flows drain -> D102 -> D103 -> BANK+ -> coil. D102 sets the direction; D103, a unidirectional 600 W TVS, works as a power zener and holds about 26-37 V across the coil, so the current falls almost linearly and fast. D102's cathode goes to D103's cathode. D102 is needed: without it D103 would be forward biased across the bank whenever Q101 is on. Buy 12 of each (10 + 2 spare). Mouser 625-SB260-E3 and 576-P6KE27A.
+
+Decay (L di/dt = -(V_F + V_TVS + i R), simulated):
+- The clamp sets the voltage and the coil answers with di/dt. V_TVS = V_BR + R_D x i falls from about 34 V to about 27 V as the current falls, so di/dt falls from about 43 to 23 A/ms.
+- t_off about 0.34-0.36 ms over the whole V_BR tolerance, against about 2.1 ms with the Schottky alone and 0.89 ms with a 6.3 V zener.
+- Below about 1 mA the TVS stops conducting; the drain then rings down to the bank voltage through the coil and C_oss (about 160 kHz), never above the clamp level. If the drain swings below 0 V, the body diode clamps it at -0.7 V.
+
+D103, P6KE27A (Littelfuse datasheet rev. 11/20/15, ST DS0681 rev. 9 for R_D):
+- V_R (stand-off) 23.1 V: not used, D103 is never reverse biased in normal operation (D102 blocks the bank voltage).
+- V_BR 25.7-28.4 V at 1 mA; V_C 37.5 V at 16.3 A, so R_D = (37.5 - 28.4) / 16.3 = 0.56 Ohm and V_C at 10.4 A = 28.4 + 0.56 x 10.4 = 34.2 V.
+- Temperature coefficient 0.1 %/C (typ): +7.5 % at T_j 100 C, so V_TVS up to about 36.8 V.
+- Pulse: peak about 360 W, half power after 0.13 ms, about 50 mJ per shot. Fig. 2 allows about 1.5 kW at t_d 0.13 ms (about 4x margin, also after derating for a warm start); the 600 W 10/1000 us rating is about 0.87 J (about 17x). One pulse per module per volley.
+- Steady state 5 W (infinite heat sink): average power is in the mW range.
+- Leads 0.71-0.86 mm, fit 1.0 mm holes. Typical failure mode is a short, which falls back to a Schottky-only clamp (slower, safe).
+- Polarity matters: V_BR min 25.7 V is below the bank's 28 V, so a reversed D102 or D103 would put the TVS in breakdown straight from the bank or clamp at about 1 V. Mark the cathodes on the board.
+
+D102, SB260-E3/54 (Vishay SB220-SB260 rev. 29-Apr-2020), rechecked with the TVS:
+- Reverse voltage: when Q101 is on, the bank voltage (max 28 V) is across D102. V_RRM 60 V, 2.1x margin.
+- Current: 10.4 A peak, gone within 0.35 ms. I_FSM 60 A (8.3 ms).
+- V_F: max 0.68 V at 2 A; fig. 3 gives about 0.85-0.9 V typical at 10 A. 1.0 V is used in the chains below.
+- Heat: about 0.9 V x 1.6 mC = 1.5 mJ per shot.
+
+Worst-case V_DS of Q101 (V_DSS 100 V, target below 0.8 x V_DSS = 80 V):
+
+```
+28 V       bank, max
+ +1.0 V    D102, V_F at 10.4 A
+ +36.8 V   D103 at 10.4 A, V_BR max, T_j 100 C
+65.8 V     static clamp level
+ +5-9 V    spike L_s x di/dt, L_s about 100 nH, R101 220 Ohm (14 V at 150 nH)
+about 75 V peak (about 80 V at 150 nH)
+```
+
+With R101 at 47 Ohm the spike would be about 21-35 V (peak about 101 V). The old IRFB7437 with 47 Ohm and the Schottky alone would have reached about 53 V against its 40 V, so it would have gone into avalanche on every shot.
+
+The spike is short (tens of ns) and small in energy (about 1/2 x L_s x I^2 = 5 uJ against E_AS 110 mJ), but it is the voltage that matters. Keep the loop Q101 drain -> D102 -> D103 -> bank capacitor -> Q101 source as short as possible. If the clamp path opens (bad solder joint), Q101 must take the whole coil energy in avalanche: about 75 mJ against E_AS 110 mJ from 25 C, so it may survive once but not repeatedly.
+
+Coil inductance: L about 1.38 mH is an estimate, not a simulation; the coil dimensions are not final. A Wheeler estimate for the preliminary coil (252 turns, r1 5.5 mm, r2 11 mm, 15 mm long, air core) gives about 0.57 mH per coil, so 1.1-1.4 mH per pair depending on the coupling between the two coils. Only t_off and the TVS energy depend on L (both proportional); the clamp voltage, V_DS, the spike and the TVS peak power do not. The TVS has energy margin for L up to about 10x the estimate. Measure L on the first wound pair.
+
+Verify on the first board: probe the drain with a 10x probe and a short ground spring at a reduced bank voltage (for example 12 V) before going to 24 V. The spike scales with the coil current.
 
 ### Bleeder resistor
 

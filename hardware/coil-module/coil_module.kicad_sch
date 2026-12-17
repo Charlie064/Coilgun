@@ -974,6 +974,172 @@
 			)
 			(embedded_fonts no)
 		)
+	(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
@@ -2230,7 +2396,7 @@
 		)
 		(uuid "bcf15666-4093-4d7a-a0b8-17367d347a5e")
 	)
-	(text "Notes:\n- Module 1 (slowest projectile, longest pulse) gets four in parallel; this also halves the ESR.\n- One MOSFET per module: both coils fire together and are in series.\n- D3 across the coil pair absorbs L di/dt when Q1 turns off."
+	(text "Notes:\n- Module 1 (slowest projectile, longest pulse) gets four in parallel; this also halves the ESR.\n- One MOSFET per module: both coils fire together and are in series.\n- D102 + D103 (TVS) clamp the coil at about 34 V when Q101 turns off.\n- Keep the loop Q101 - D102 - D103 - bank short."
 		(exclude_from_sim no)
 		(at 96.266 95.25 0)
 		(effects
@@ -2253,7 +2419,7 @@
 		(uuid "dba72697-fad1-42af-b0ae-bc72475198e9")
 	)
 	(junction
-		(at 154.94 50.8)
+		(at 154.94 57.15)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "11571f2a-9932-4a2d-8d23-f24c05e68acb")
@@ -2535,13 +2701,13 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 50.8) (xy 154.94 50.8)
+			(xy 142.24 57.15) (xy 154.94 57.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "907ac9b7-b074-450d-933c-ae83c4fa6f2a")
+		(uuid "bc290e19-b40e-4d89-8c36-c83ef0e1f7b7")
 	)
 	(wire
 		(pts
@@ -2626,7 +2792,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 48.26) (xy 142.24 50.8)
+			(xy 142.24 48.26) (xy 142.24 49.53)
 		)
 		(stroke
 			(width 0)
@@ -3036,7 +3202,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IRFB7437PBF"
+		(property "Value" "IPP086N10N3 G"
 			(at 157.48 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3080,7 +3246,7 @@
 				)
 			)
 		)
-		(property "MPN" "IRFB7437PBF"
+		(property "MPN" "IPP086N10N3 G"
 			(at 152.4 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -3172,7 +3338,7 @@
 				)
 			)
 		)
-		(property "Value" "47"
+		(property "Value" "220"
 			(at 137.16 64.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7209,7 +7375,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 142.24 44.45 270)
+		(at 142.24 53.34 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7219,7 +7385,7 @@
 		(dnp no)
 		(uuid "f808fd96-9d0f-435a-b738-8ab2b9c96c49")
 		(property "Reference" "D102"
-			(at 144.78 43.18 90)
+			(at 144.78 52.07 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7229,8 +7395,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "TBD"
-			(at 144.78 45.72 90)
+		(property "Value" "SB260"
+			(at 144.78 54.61 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7240,8 +7406,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Diode_THT:D_DO-201AD_P15.24mm_Horizontal"
-			(at 142.24 44.45 0)
+		(property "Footprint" "Diode_THT:D_DO-15_P10.16mm_Horizontal"
+			(at 142.24 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7252,7 +7418,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 44.45 0)
+			(at 142.24 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7262,8 +7428,8 @@
 				)
 			)
 		)
-		(property "Description" "Freewheeling diode"
-			(at 142.24 44.45 0)
+		(property "Description" "Freewheel diode, in series with TVS D103"
+			(at 142.24 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7273,8 +7439,8 @@
 				)
 			)
 		)
-		(property "MPN" ""
-			(at 142.24 44.45 0)
+		(property "MPN" "SB260-E3/54"
+			(at 142.24 53.34 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7336,6 +7502,140 @@
 				)
 				(path "/db948486-153b-4e86-a93d-22be54efbb4e/f309ec9f-0736-4f88-aeca-5d0e23e757c9"
 					(reference "D1002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 142.24 44.45 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "95261b71-b114-4bd1-8915-a7763aed5588")
+		(property "Reference" "D102"
+			(at 144.78 43.18 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "P6KE27A"
+			(at 144.78 45.72 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Diode_THT:D_DO-15_P10.16mm_Horizontal"
+			(at 142.24 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unidirectional TVS (600 W), clamps the coil at about 34 V with D102"
+			(at 142.24 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "P6KE27A"
+			(at 142.24 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3f02a879-614e-4b0d-a642-95e486621293")
+		)
+		(pin "2"
+			(uuid "66a89587-065e-4745-aa88-aad41a4ba688")
+		)
+		(instances
+			(project "coil_module"
+				(path "/5b1f0c7e-2d6a-4b8e-9a51-6f3c2e8d4a10"
+					(reference "D103")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/49e8163c-9dfb-4cdf-85ce-b311c4f8a2c5"
+					(reference "D303")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/4a68d874-4649-4619-89e1-e80a99684394"
+					(reference "D903")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/81ec6200-abb0-44e2-866d-c89d3f8945fc"
+					(reference "D403")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/868d44f8-8fd8-4e03-b40e-7b871f2739b7"
+					(reference "D603")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/9c4e7a21-8b3d-4f6e-a2c5-1d7b9e0f3a68"
+					(reference "D103")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/ab6be398-8122-45ac-8ab7-96635d2b26d6"
+					(reference "D803")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/ce58b4ee-eb7a-4b07-8478-bc3b07518237"
+					(reference "D203")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/d6c097ba-2794-46b5-809d-0753627a9180"
+					(reference "D703")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/e63aeb73-ec7b-47b1-a919-1f930299a869"
+					(reference "D503")
+					(unit 1)
+				)
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/f309ec9f-0736-4f88-aeca-5d0e23e757c9"
+					(reference "D1003")
 					(unit 1)
 				)
 			)
