@@ -82,13 +82,14 @@ locked out when there is not enough energy left for another shot.
 ## Repository
 
 ```
-matlab/      parameters.m        shared values (magnet, coil, wire, supercapacitor)
-             k_exakt.m           exact k(z) from the vector potential
-             k_factor.m          pole-model k(z), for comparison
-             k_comparison.m      plot of exact vs pole model
-             coil_module.m       one coil: turns, position, resistance, k table
-             coilgun.mlx         multi-stage launch simulation (ode45)
-             coilgun_ett_steg.mlx single stage: force map and motion
+matlab/      tubular/            earlier air-core tube design (discontinued, kept as reference)
+               parameters.m        magnet, coil, wire, supercapacitor
+               k_exakt.m           exact k(z) from the vector potential
+               k_factor.m          pole-model k(z), for comparison
+               k_comparison.m      plot of exact vs pole model
+               coil_module.m       one coil: turns, position, resistance, k table
+               coilgun.mlx         multi-stage launch simulation (ode45)
+               coilgun_ett_steg.mlx single stage: force map and motion
 hardware/    coilgun-circuit/    KiCad schematic
 docs/        schematic.pdf       exported schematic, all sheets
 firmware/    coilgun/            ESP32 firmware (bring-up stage)
