@@ -1153,8 +1153,14 @@
 			(uuid "6e46fae8-33e9-46b6-ab28-816f0f70e6f1")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "#PWR29")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "#PWR29")
 					(unit 1)
 				)
@@ -1230,8 +1236,14 @@
 			(uuid "c59b0a62-fc87-4a86-84dc-a2f6b2936ab9")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "#PWR27")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "#PWR27")
 					(unit 1)
 				)
@@ -1307,8 +1319,14 @@
 			(uuid "c31c65cd-fd31-4ca4-b4a4-1a82a2ba15fc")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "#PWR30")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "#PWR30")
 					(unit 1)
 				)
@@ -1346,7 +1364,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 52.07 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -1386,8 +1404,14 @@
 			(uuid "cc935dd5-a738-4824-bf73-6f2444b499d2")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "R9")
 					(unit 1)
 				)
@@ -1425,7 +1449,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
 			(at 68.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1465,8 +1489,14 @@
 			(uuid "46b580a4-a421-4bbc-b69f-cf4cdfa4f327")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "SW1")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "SW1")
 					(unit 1)
 				)
@@ -1506,7 +1536,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 50.8 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -1546,8 +1576,14 @@
 			(uuid "8771b553-955f-4174-86f8-d19b3da8c328")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "R10")
 					(unit 1)
 				)
@@ -1587,7 +1623,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 58.42 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -1620,6 +1656,17 @@
 				)
 			)
 		)
+		(property "MPN" "FG28X7R1H104KNT06"
+			(at 58.42 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "692266b5-ac61-470d-93c1-796c98eb6c3f")
 		)
@@ -1627,8 +1674,14 @@
 			(uuid "c6b64778-50e2-4fa5-83d6-75dbd2fab9f3")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "C8")
 					(unit 1)
 				)
@@ -1666,7 +1719,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "LED_THT:LED_D5.0mm"
 			(at 63.5 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -1706,8 +1759,14 @@
 			(uuid "6f1ed52a-600e-4136-a101-5847c8d8d506")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "D4")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "D4")
 					(unit 1)
 				)
@@ -1783,8 +1842,14 @@
 			(uuid "abc80684-79b1-4275-a612-487d2fddd430")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "#PWR28")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
 					(reference "#PWR28")
 					(unit 1)
 				)

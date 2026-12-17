@@ -15,3 +15,6 @@ slprj/
 *-backups/
 fp-info-cache
 _autosave-*
+
+# The system project is a schematic overview only; KiCad creates an empty board when its PCB editor is opened
+hardware/system/*.kicad_pcb

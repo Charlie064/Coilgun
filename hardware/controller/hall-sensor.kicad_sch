@@ -361,6 +361,249 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Transistor_BJT:BC327"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "BC327"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.onsemi.com/pub_link/Collateral/BC327-D.PDF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "0.8A Ic, 45V Vce, PNP Transistor, TO-92"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Device" "PNP"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=C 2=B 3=E"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "PNP Transistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO?92*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BC327_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy 0.635 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 1.905) (xy 0.635 -1.905)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 0.635) (xy 2.54 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.635 -0.635) (xy 2.54 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.27 0)
+					(radius 2.8194)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 -1.778) (xy 1.778 -2.286) (xy 1.27 -1.27) (xy 2.286 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "BC327_1_1"
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "E"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -925,7 +1168,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 52.07 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -965,8 +1208,14 @@
 			(uuid "ead68786-ef53-4ffd-a40c-e1b4886e71b7")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/188bafba-f3b2-45fd-82a4-4efc990c48a0"
 					(reference "R11")
 					(unit 1)
 				)
@@ -1006,7 +1255,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 60.96 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -1046,8 +1295,14 @@
 			(uuid "76246333-0b07-46e7-ab30-966571f0100f")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/188bafba-f3b2-45fd-82a4-4efc990c48a0"
 					(reference "R12")
 					(unit 1)
 				)
@@ -1087,7 +1342,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 91.44 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -1127,8 +1382,14 @@
 			(uuid "b0cb6ecb-baeb-4e05-acd7-10272c116435")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/188bafba-f3b2-45fd-82a4-4efc990c48a0"
 					(reference "R14")
 					(unit 1)
 				)
@@ -1204,8 +1465,14 @@
 			(uuid "43125ea7-7f50-4b63-961b-3d6bc7bb84ad")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+					(reference "#PWR31")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/188bafba-f3b2-45fd-82a4-4efc990c48a0"
 					(reference "#PWR31")
 					(unit 1)
 				)
@@ -1213,7 +1480,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:Q_PNP")
+		(lib_id "Transistor_BJT:BC327")
 		(at 68.58 58.42 0)
 		(mirror x)
 		(unit 1)
@@ -1246,7 +1513,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
 			(at 68.58 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -1279,18 +1546,35 @@
 				)
 			)
 		)
-		(pin "B"
+		(property "MPN" "BC327"
+			(at 68.58 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
 			(uuid "e9c274b8-601e-41b3-9dd2-60a35b89d1af")
 		)
-		(pin "C"
+		(pin "1"
 			(uuid "99c66689-1b3a-43f9-9be8-629e45b21fe7")
 		)
-		(pin "E"
+		(pin "3"
 			(uuid "9193afe8-6530-4fb5-a2c5-47d25d27f56c")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/188bafba-f3b2-45fd-82a4-4efc990c48a0"
 					(reference "Q2")
 					(unit 1)
 				)
@@ -1366,8 +1650,14 @@
 			(uuid "747be8df-7448-4214-8297-c851a0a7913c")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/188bafba-f3b2-45fd-82a4-4efc990c48a0"
 					(reference "#FLG04")
 					(unit 1)
 				)
@@ -1407,7 +1697,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 			(at 81.28 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -1447,8 +1737,14 @@
 			(uuid "ab24207f-0a54-4fb5-8028-08781d2fa21b")
 		)
 		(instances
-			(project "coilgun-circuit"
-				(path "/db948486-153b-4e86-a93d-22be54efbb4e/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/188bafba-f3b2-45fd-82a4-4efc990c48a0"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/188bafba-f3b2-45fd-82a4-4efc990c48a0"
 					(reference "R13")
 					(unit 1)
 				)

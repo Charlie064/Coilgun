@@ -1,0 +1,12 @@
+(version 1)
+# The perfboard holes (footprint PB1) are part of the bought board: parts and
+# solder traces sit on top of them by design.
+(rule "Perfboard holes"
+	(severity ignore)
+	(condition "A.memberOfFootprint('PB1') || B.memberOfFootprint('PB1')")
+	(constraint clearance (min 0mm))
+	(constraint edge_clearance (min 0mm))
+	(constraint hole_clearance (min 0mm))
+	(constraint hole_to_hole (min 0mm))
+	(constraint physical_clearance (min 0mm))
+	(constraint physical_hole_clearance (min 0mm)))
