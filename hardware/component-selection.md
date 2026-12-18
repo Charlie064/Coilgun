@@ -20,7 +20,28 @@ Preliminary: Abracon ADCM-S05R5SA106RB (10 F, 5.5 V, two cells in series in one 
 
 ### Boost converter
 
-### Inrush resistor
+### Boost output switch (Q3, Q4, R18-R21) - chosen
+
+Lets the firmware disconnect the boost from the HV bus: Q3, a P-MOSFET between the boost output (J17, BOOST_OUT) and the inrush resistor R17, and Q4, an NPN that pulls Q3's gate divider to GND when the ESP32 drives BOOST_EN (IO23) high. Off by default: R18 holds Q3's gate at its source and R20 holds Q4's base low while the ESP32 boots, resets or is off. Q3 also blocks the boost's direct path (input, inductor, diode, output), so the banks are not charged to the supercapacitor voltage while it is off. Optional in use: firmware can simply keep BOOST_EN high.
+
+Uses: the boost idles unloaded when the banks are disconnected, so the supercapacitor is not pulled down (no brown-out loop of the ESP32); disarm (switch off, then fire the coils to empty the banks); less idle draw between volleys. The 12 V gate-driver rail is fed from the HV bus, so after switching off, the reservoir (C9) keeps the drivers supplied for only about 0.5 s: fire the dump within that time, or before switching off.
+
+Why at the boost output and not the input: at the input Q3's source sits at the supercapacitor voltage (3.3-5.5 V), so the gate can only be pulled to about -3.3 V. Every through-hole P-MOSFET in stock at Mouser needs about -10 V (V_GS(th) up to -4 V); only surface-mount parts work there. At the output the source is at about 24 V, so a standard TO-220 part gets plenty of gate drive.
+
+Q3: Vishay IRF9Z34PBF-BE3 (TO-220, Mouser 78-IRF9Z34PBF-BE3). Datasheet (Vishay IRF9Z34S/SiHF9Z34S, same die as the TO-220 part):
+- V_DS -60 V against at most 28 V.
+- R_DS(on) max 0.14 Ohm at V_GS -10 V; V_GS(th) -2 to -4 V; V_GS max +-20 V.
+- Gate drive: R18 and R21 (10 kOhm each) halve the boost output voltage across the gate: V_GS about -12 V at 24 V, -14 V at 28 V, -10 V at 20 V. Divider current about 1.2 mA while on.
+- Current: about 0.3 A in normal running (13 mW), up to about 0.7 A while recharging the banks (70 mW), and about 4.5 A peak for about 75 ms when it switches on into empty banks through R17 (about 0.1 J). I_D -18 A. No heat sink.
+- Switching: Q_g max 34 nC. Turn-on through Q4 and R21 in a few us; turn-off through R18 in tens of us.
+
+Q4: onsemi BC337-40 (TO-92, Mouser 512-BC33740TA). V_CE up to 28 V against 45 V. Collector current 24 V / 20 kOhm = 1.2 mA. Base current (3.3 - 0.7 V) / 10 kOhm (R19) = 0.26 mA, so Q4 is hard on (h_FE >= 250). R20 100 kOhm keeps the base below 0.1 V with the GPIO floating.
+
+BOOST_EN is on IO23: a free full GPIO on the 30-pin DevKit, not a strapping pin and not driven at boot.
+
+### Inrush resistor (R17): 1 Ohm, 2 W - at the boost output
+
+The boost has a direct path from input to output (inductor and diode), so when the banks are connected (power-on, or Q3 switching on) the banks (16 x 4700 uF, about 75 mF) charge from the supercapacitor with no current limit: simulated 22-27 A, above the supercapacitor's 15.3 A peak rating. R17 sits between Q3 (BOOST_SW) and the HV bus and limits this to about 4.5 A (charging in about 2.0 s). At the boost output only about 0.3 A flows in normal running, so it costs about 0.09 W; at the boost input (as first planned) 2.9 A would drop 2.9 V and stall the boost. Energy per power-on about 1 J. Footprint DIN0414 (12 x 4.5 mm).
 
 ### Charge diode (D101): Vishay SB260-E3/54 (DO-15, Mouser) - confirmed
 
