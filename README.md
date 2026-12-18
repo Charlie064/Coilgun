@@ -25,7 +25,7 @@ as bands of surface current, each turn of the coil as a loop, and the mutual ind
 formula. From that it gets the flux linkage and the force constant k(x) along the rail, which drive the equations of
 motion.
 
-![Flux from the magnet through every turn of the coil, section through the coil axis](docs/coil-flux-heatmap.png)
+![Flux from each magnet through every turn of its coil as the magnets pass, x_m from -15 to 15 mm, section through both coil axes](docs/coil-flux-xm.gif)
 
 The earlier air-core tube design (`matlab/tubular`, 6 V straight from the supercapacitor, 9 coils) is kept as the
 baseline: 12.0 m/s at 17.2 % efficiency.
