@@ -166,6 +166,193 @@
 			)
 			(embedded_fonts no)
 		)
+	(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:LED"
 			(pin_numbers
 				(hide yes)
@@ -939,7 +1126,7 @@
 		)
 		(uuid "060ae3e0-4b83-4155-80a5-a89155cdca55")
 	)
-	(text "LED_READY is IO2, which also drives the blue LED on the DevKit; R9 + D4 also keep IO2 low at boot (needed to flash)."
+	(text "LED_READY is IO2, which also drives the blue LED on the DevKit; the button LED also keeps IO2 low at boot (needed to flash).\nSW1 and D4 are the 30 mm arcade button in the panel (LED resistors built in, so R9 is a 0 Ohm jumper); its wires are soldered to J21."
 		(exclude_from_sim no)
 		(at 38.1 81.28 0)
 		(effects
@@ -961,6 +1148,84 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fba36fda-4406-4ed4-bec3-88cbd4f329d0")
+	)
+	(wire
+		(pts
+			(xy 81.28 55.88) (xy 57.15 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1dcadeef-bafd-4be2-a77d-bf04104c8eb9")
+	)
+	(wire
+		(pts
+			(xy 57.15 55.88) (xy 57.15 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e949638-3845-4c44-8597-09b09535ca20")
+	)
+	(junction
+		(at 57.15 45.72)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c8118aaf-f244-4713-8a6e-cfc509e7afbf")
+	)
+	(wire
+		(pts
+			(xy 81.28 58.42) (xy 60.96 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d940332-0ac8-41bc-9bc0-3bd561455f03")
+	)
+	(wire
+		(pts
+			(xy 60.96 58.42) (xy 60.96 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43f76901-b920-4f79-87c1-3bd5c65c6fd3")
+	)
+	(junction
+		(at 60.96 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5e3fb03b-e6aa-4786-bdd8-63cd6814fbac")
+	)
+	(wire
+		(pts
+			(xy 81.28 60.96) (xy 76.2 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc3bba80-6c64-4d97-9cd6-b9f033aa0f98")
+	)
+	(wire
+		(pts
+			(xy 76.2 60.96) (xy 76.2 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a5cb368-e60b-421b-a657-28cf1f254c11")
+	)
+	(junction
+		(at 76.2 66.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c665a9d0-ed48-4645-aa56-cb573e66350d")
 	)
 	(wire
 		(pts
@@ -1354,7 +1619,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "0"
 			(at 52.07 48.26 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1386,7 +1651,7 @@
 				)
 			)
 		)
-		(property "Description" "LED series resistor"
+		(property "Description" "Jumper: the LED resistors are built into the FIRE button"
 			(at 52.07 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -1419,13 +1684,104 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 86.36 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "268aa726-8882-4395-983d-83745c45d2ff")
+		(property "Reference" "J21"
+			(at 88.9 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "FIRE button"
+			(at 88.9 59.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 86.36 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder pads for the panel wires to the FIRE button: 1 LED, 2 switch, 3 GND"
+			(at 86.36 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e14cc1e-420e-4e23-af35-e6067613cdd3")
+		)
+		(pin "2"
+			(uuid "66c0f8f3-cbd1-40c0-bf63-ad3318a8037b")
+		)
+		(pin "3"
+			(uuid "3f1bc6df-f5b4-44d7-a607-e79fb2d4e648")
+		)
+		(instances
+			(project "controller"
+				(path "/61e81db8-78df-4816-909f-94d95ba3cb80/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "J21")
+					(unit 1)
+				)
+			)
+			(project "system"
+				(path "/db948486-153b-4e86-a93d-22be54efbb4e/109cf3e2-3d57-47e4-8cb7-dffdc65d14c4/63dd96f1-f9d8-419c-8ca2-fd4ecc4b149b"
+					(reference "J21")
+					(unit 1)
+				)
+			)
+		)
+	)
+
+	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 68.58 66.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6cb15f39-d0b8-4f35-a75f-820ad36c5a42")
@@ -1449,7 +1805,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_THT:SW_PUSH_6mm"
+		(property "Footprint" ""
 			(at 68.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1471,7 +1827,7 @@
 				)
 			)
 		)
-		(property "Description" "Fire button"
+		(property "Description" "Arcade button 30 mm with LED (Electrokit 41015816), in the panel, wired to J21"
 			(at 68.58 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -1694,8 +2050,8 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
+		(in_bom no)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e06fc0f9-530f-4ba8-ba99-012171ee1953")
@@ -1719,7 +2075,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D5.0mm"
+		(property "Footprint" ""
 			(at 63.5 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -1741,7 +2097,7 @@
 				)
 			)
 		)
-		(property "Description" "Ready LED"
+		(property "Description" "LED in the FIRE button: two LEDs in parallel, about 1 kOhm each built in (about 2 mA at 3.3 V)"
 			(at 63.5 45.72 0)
 			(hide yes)
 			(show_name no)

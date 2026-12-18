@@ -2768,7 +2768,7 @@
 		)
 		(uuid "05ac4e60-5bf9-44f6-91a2-6ac9d4a008f4")
 	)
-	(text "Notes:\n- U2 symbol: pins grouped by function (coilgun:ESP32-WROOM-32_Grouped); pin numbers and names as the module.\n- GPIO: GATE1-10 IO25,26,27,33,4,13,16,17,18,19 | SC_SENSE IO34 | HV_SENSE IO35 | HALL_A IO36 (VP) | HALL_B IO39 (VN)\n  HALL_PWR IO5 | BUTTON IO32 | LED_READY IO2 (= blue LED on the DevKit) | spare IO21, IO22, IO23.\n- X: flash pins (SD0-SD3, CLK, CMD) never; IO0/12/14/15 strapping/boot; TX/RX = USB serial; EN = reset RC on the DevKit.\n- Main switch SW2 (power input sheet) OFF while USB is plugged in.\n- R15/R16 (1k): series resistors HALL_A/B -> IO36/IO39, mounted at the DevKit header (not at the sensors)."
+	(text "Notes:\n- U2 symbol: pins grouped by function (coilgun:ESP32-WROOM-32_Grouped); pin numbers and names as the module.\n- GPIO: GATE1-10 IO25,26,27,33,4,13,16,17,18,19 | SC_SENSE IO34 | HV_SENSE IO35 | HALL_A IO21 | HALL_B IO22\n  HALL_PWR IO5 | BUTTON IO32 | LED_READY IO2 (= blue LED on the DevKit) | BOOST_EN IO23 (high = boost on).\n- IO36/IO39 (VP/VN) not used for the Hall lines: ESP32 errata GPIO-3.11, ~80 ns false low when SAR ADC1/ADC2 power up.\n- X: flash pins (SD0-SD3, CLK, CMD) never; IO0/12/14/15 strapping/boot; TX/RX = USB serial; EN = reset RC on the DevKit.\n- Main switch SW2 (power input sheet) OFF while USB is plugged in.\n- R15/R16 (1k): series resistors HALL_A/B -> IO21/IO22, mounted at the DevKit header (not at the sensors)."
 		(exclude_from_sim no)
 		(at 25.4 215.9 0)
 		(effects
@@ -2866,17 +2866,6 @@
 		)
 		(uuid "c730c6a5-2b6b-4774-8bea-8d07b86322a7")
 	)
-	(text "spare"
-		(exclude_from_sim no)
-		(at 218.44 150.495 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d60d1bbf-3720-45ad-a47d-a5ba015a9ce4")
-	)
 	(text "D5: check valve. C9: keeps the 78L12 supplied while the HV bus is low during a volley.\nC10 and C11 directly at the 78L12 pins."
 		(exclude_from_sim no)
 		(at 45.72 74.93 0)
@@ -2925,6 +2914,14 @@
 		(uuid "f68c34e7-c8b6-49af-b873-8724e229ca69")
 	)
 	(no_connect
+		(at 184.15 162.56)
+		(uuid "0a059837-5e77-486c-8b03-47f4dbbcfe46")
+	)
+	(no_connect
+		(at 184.15 167.64)
+		(uuid "b5c0bc6c-7cda-433a-b019-f4831f917609")
+	)
+	(no_connect
 		(at 179.07 93.98)
 		(uuid "0960b1d1-85ae-48e0-83a3-af2f0d03a9c6")
 	)
@@ -2935,10 +2932,6 @@
 	(no_connect
 		(at 214.63 180.34)
 		(uuid "16b181bd-503d-4d7f-9a1c-9a82f0ca8eb6")
-	)
-	(no_connect
-		(at 214.63 147.32)
-		(uuid "2c687b6b-919f-42b1-85d2-dcc05401633c")
 	)
 	(no_connect
 		(at 214.63 165.1)
@@ -2960,9 +2953,28 @@
 		(at 214.63 182.88)
 		(uuid "66d27cd7-b0eb-4a9e-be45-e1ac1c1fae84")
 	)
-	(no_connect
-		(at 214.63 152.4)
-		(uuid "b259d952-f246-4b59-99c1-4290bc7e5fa7")
+	(global_label "BOOST_EN"
+		(shape output)
+		(at 214.63 152.4 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "b0a551e5-f382-498f-a29e-5b4df7a62772")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 214.63 152.4 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 214.63 185.42)
@@ -2971,10 +2983,6 @@
 	(no_connect
 		(at 214.63 170.18)
 		(uuid "c4894fb4-2d39-42df-9967-f2f7f83e55c5")
-	)
-	(no_connect
-		(at 214.63 149.86)
-		(uuid "caed3afc-8030-4bc5-b7d9-313aa17d31b9")
 	)
 	(no_connect
 		(at 214.63 175.26)
@@ -3069,7 +3077,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 167.64) (xy 161.29 167.64)
+			(xy 142.24 167.64) (xy 151.13 167.64)
 		)
 		(stroke
 			(width 0.6)
@@ -3208,7 +3216,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 162.56) (xy 184.15 162.56)
+			(xy 158.75 162.56) (xy 161.29 162.56)
 		)
 		(stroke
 			(width 0)
@@ -3357,7 +3365,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 167.64) (xy 184.15 167.64)
+			(xy 158.75 167.64) (xy 161.29 167.64)
 		)
 		(stroke
 			(width 0)
@@ -3595,7 +3603,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 162.56) (xy 161.29 162.56)
+			(xy 142.24 162.56) (xy 151.13 162.56)
 		)
 		(stroke
 			(width 0.6)
@@ -3634,6 +3642,46 @@
 			(justify left bottom)
 		)
 		(uuid "0c8999f4-3231-43d1-921a-b142639964b1")
+	)
+	(label "HALL_A_IN"
+		(at 161.29 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83daf513-f2e7-440c-ba85-aca7c46da89c")
+	)
+	(label "HALL_B_IN"
+		(at 161.29 167.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "22bdd7f3-9021-442b-a9f9-8e4bf898b5e7")
+	)
+	(label "HALL_A_IN"
+		(at 214.63 147.32 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "95e2b843-3164-4be1-a74b-eff7b050f1ac")
+	)
+	(label "HALL_B_IN"
+		(at 214.63 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "960ec699-3511-4034-8ec2-5608e7c1aa7e")
 	)
 	(label "HALL_PWR"
 		(at 248.92 46.99 180)
@@ -3756,7 +3804,7 @@
 	)
 	(hierarchical_label "HALL_B"
 		(shape bidirectional)
-		(at 152.4 167.64 180)
+		(at 142.24 167.64 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3877,7 +3925,7 @@
 	)
 	(hierarchical_label "HALL_A"
 		(shape bidirectional)
-		(at 152.4 162.56 180)
+		(at 142.24 162.56 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6258,7 +6306,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 165.1 162.56 90)
+		(at 154.94 162.56 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6268,7 +6316,7 @@
 		(dnp no)
 		(uuid "9aef0c8f-4d4b-4f85-912d-e7ffa6284c0c")
 		(property "Reference" "R15"
-			(at 162.56 160.02 90)
+			(at 154.94 160.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6278,7 +6326,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 166.878 160.02 90)
+			(at 159.258 160.02 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6288,7 +6336,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 165.1 162.56 0)
+			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6299,7 +6347,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 162.56 0)
+			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6310,7 +6358,7 @@
 			)
 		)
 		(property "Description" "Series resistor at the ESP32 pin: limits current into the input clamp diodes on spikes picked up near the coils"
-			(at 165.1 162.56 0)
+			(at 154.94 162.56 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6540,7 +6588,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 165.1 167.64 90)
+		(at 154.94 167.64 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6550,7 +6598,7 @@
 		(dnp no)
 		(uuid "a0ef9766-9c72-49ba-a18d-b7f376ef1d2b")
 		(property "Reference" "R16"
-			(at 162.814 169.926 90)
+			(at 155.194 169.926 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6560,7 +6608,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 166.878 169.926 90)
+			(at 159.258 169.926 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6570,7 +6618,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
-			(at 165.1 167.64 0)
+			(at 154.94 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6581,7 +6629,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 165.1 167.64 0)
+			(at 154.94 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6592,7 +6640,7 @@
 			)
 		)
 		(property "Description" "Series resistor at the ESP32 pin: limits current into the input clamp diodes on spikes picked up near the coils"
-			(at 165.1 167.64 0)
+			(at 154.94 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
